@@ -132,7 +132,7 @@ isocurrency_historic <- read_six("list-three.xml", "//HstrcCcyNtry") |>
 
 stopifnot(
   "`withdrawal_date` must be a date or a range of dates" = all(grepl(
-    "^[0-9]{4}(-[0-9]{2})?( to [0-9]{4}(-[0-9]{2})?)?$",
+    "^([0-9]{4}-(0[1-9]|1[0-2])( to [0-9]{4}-(0[1-9]|1[0-2]))?|[0-9]{4} to [0-9]{4})$",
     isocurrency_historic$withdrawal_date
   ))
 )
