@@ -73,8 +73,8 @@
 #' @format A data frame with 166 rows and 7 variables:
 #' \describe{
 #'   \item{currency_name}{ISO currency name}
-#'   \item{currency_code}{ISO 4217 alphabetic code, e.g. `"AFN"`}
-#'   \item{currency_number}{ISO 4217 numeric code, e.g. `"971"`}
+#'   \item{currency_code}{ISO 4217 alphabetic code, e.g. `"DEM"`}
+#'   \item{currency_number}{ISO 4217 numeric code, e.g. `"276"`}
 #'   \item{withdrawal_date}{withdrawal date as published, usually `"YYYY-MM"` but sometimes a range
 #'     such as `"1989 to 1990"`}
 #'   \item{country_name}{country name}
