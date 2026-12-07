@@ -45,7 +45,7 @@
 <code>isocountry</code>’s <code>country_code</code> column (the ISO numeric code) is renamed to <code>country_number</code> to match <code>isocurrency</code> and <code>isocurrency_historic</code>. <code>country_code</code> now always means the ISO alpha-2 code.</li>
 <li>
 <code>isocurrency</code> is now built from the official ISO 4217 lists published by SIX instead of iban.com. It gains a <code>currency_minor_unit</code> column with the number of decimal places, and <code>country_name</code> now matches the names in <code>isocountry</code> (e.g. “Bahamas” instead of “Bahamas (the)”).</li>
-<li>New <code>isocurrency_historic</code> dataset with withdrawn ISO 4217 currency codes, e.g. the national currencies replaced by the euro.</li>
+<li>New <code>isocurrency_historic</code> dataset with ISO 4217 currencies that have been withdrawn for a country, e.g. the national currencies replaced by the euro.</li>
 <li>New <code>isomic</code> dataset with ISO 10383 market identifier codes (MICs) for exchanges and other trading venues.</li>
 </ul></div>
     <div class="section level2">

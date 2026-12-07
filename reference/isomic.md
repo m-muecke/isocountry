@@ -48,7 +48,7 @@ A data frame with 17 variables and one row per market identifier code:
 
 - country_code:
 
-  ISO 3166-1 alpha-2 code, e.g. `"AF"`, or `"ZZ"` for codes not tied to
+  ISO 3166-1 alpha-2 code, e.g. `"US"`, or `"ZZ"` for codes not tied to
   a country
 
 - city:

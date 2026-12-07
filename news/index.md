@@ -13,8 +13,9 @@
   by SIX instead of iban.com. It gains a `currency_minor_unit` column
   with the number of decimal places, and `country_name` now matches the
   names in `isocountry` (e.g. “Bahamas” instead of “Bahamas (the)”).
-- New `isocurrency_historic` dataset with withdrawn ISO 4217 currency
-  codes, e.g. the national currencies replaced by the euro.
+- New `isocurrency_historic` dataset with ISO 4217 currencies that have
+  been withdrawn for a country, e.g. the national currencies replaced by
+  the euro.
 - New `isomic` dataset with ISO 10383 market identifier codes (MICs) for
   exchanges and other trading venues.
 
