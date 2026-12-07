@@ -14,7 +14,7 @@
 #' membership plus Iceland, Liechtenstein, and Norway. See
 #' <https://en.wikipedia.org/wiki/Economic_and_Monetary_Union_of_the_European_Union> and
 #' <https://en.wikipedia.org/wiki/European_Economic_Area> for the definitions.
-#' @format A data frame with 249 rows and 17 variables:
+#' @format A data frame with 17 variables and one row per country:
 #' \describe{
 #'   \item{name}{country name}
 #'   \item{alpha_2}{ISO 3166-1 alpha-2 code, e.g. `"AF"`}
@@ -46,7 +46,7 @@
 #' @source Published free of charge by SIX, the ISO 4217 maintenance agency, at
 #'   <https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html>.
 #'   ISO permits free use of the ISO 4217 currency codes.
-#' @format A data frame with 262 rows and 7 variables:
+#' @format A data frame with 7 variables and one row per currency and country:
 #' \describe{
 #'   \item{currency_name}{ISO currency name}
 #'   \item{currency_code}{ISO 4217 alphabetic code, e.g. `"AFN"`}
@@ -70,7 +70,8 @@
 #' @source Published free of charge by SIX, the ISO 4217 maintenance agency, at
 #'   <https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html>.
 #'   ISO permits free use of the ISO 4217 currency codes.
-#' @format A data frame with 166 rows and 7 variables:
+#' @format A data frame with 7 variables and one row per withdrawn currency, country, and
+#'   withdrawal date:
 #' \describe{
 #'   \item{currency_name}{ISO currency name}
 #'   \item{currency_code}{ISO 4217 alphabetic code, e.g. `"DEM"`}
@@ -93,7 +94,7 @@
 #' expired codes.
 #'
 #' @source <https://www.iso20022.org/market-identifier-codes>
-#' @format A data frame with 2893 rows and 17 variables:
+#' @format A data frame with 17 variables and one row per market identifier code:
 #' \describe{
 #'   \item{mic}{market identifier code}
 #'   \item{operating_mic}{MIC of the operating entity the market belongs to}

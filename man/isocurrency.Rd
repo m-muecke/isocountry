@@ -5,7 +5,7 @@
 \alias{isocurrency}
 \title{ISO currency codes}
 \format{
-A data frame with 262 rows and 7 variables:
+A data frame with 7 variables and one row per currency and country:
 \describe{
 \item{currency_name}{ISO currency name}
 \item{currency_code}{ISO 4217 alphabetic code, e.g. \code{"AFN"}}

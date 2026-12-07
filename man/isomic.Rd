@@ -5,7 +5,7 @@
 \alias{isomic}
 \title{ISO market identifier codes}
 \format{
-A data frame with 2893 rows and 17 variables:
+A data frame with 17 variables and one row per market identifier code:
 \describe{
 \item{mic}{market identifier code}
 \item{operating_mic}{MIC of the operating entity the market belongs to}

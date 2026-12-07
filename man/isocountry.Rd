@@ -5,7 +5,7 @@
 \alias{isocountry}
 \title{Country names with ISO country codes}
 \format{
-A data frame with 249 rows and 17 variables:
+A data frame with 17 variables and one row per country:
 \describe{
 \item{name}{country name}
 \item{alpha_2}{ISO 3166-1 alpha-2 code, e.g. \code{"AF"}}
