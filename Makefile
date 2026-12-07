@@ -6,7 +6,7 @@ update: isocountry isocurrency isomic
 isocountry:
 	@Rscript data-raw/isocountry.R
 
-isocurrency:
+isocurrency: isocountry
 	@Rscript data-raw/isocurrency.R
 
 isomic:
