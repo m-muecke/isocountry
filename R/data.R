@@ -104,7 +104,7 @@
 #'   \item{lei}{legal entity identifier (ISO 17442)}
 #'   \item{market_category_code}{market category code, e.g. `"RMKT"` for regulated market}
 #'   \item{acronym}{market acronym}
-#'   \item{country_code}{ISO 3166-1 alpha-2 code, e.g. `"AF"`, or `"ZZ"` for codes not tied to a
+#'   \item{country_code}{ISO 3166-1 alpha-2 code, e.g. `"US"`, or `"ZZ"` for codes not tied to a
 #'     country}
 #'   \item{city}{city}
 #'   \item{website}{website}
