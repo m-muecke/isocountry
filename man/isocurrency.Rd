@@ -26,7 +26,9 @@ isocurrency
 }
 \description{
 ISO 4217 currency codes (list one) with the number of minor units and the countries using each
-currency. Country names and codes are taken from \link{isocountry}.
+currency. Country names and codes are taken from \link{isocountry}. Entries without a country are not
+included, e.g. \code{"XDR"}, the special drawing right of the International Monetary Fund, \code{"XAU"}
+for gold, and \code{"XXX"} for transactions without a currency.
 }
 \examples{
 head(isocurrency)

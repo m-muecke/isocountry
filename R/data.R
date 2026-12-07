@@ -41,7 +41,9 @@
 #' ISO currency codes
 #'
 #' ISO 4217 currency codes (list one) with the number of minor units and the countries using each
-#' currency. Country names and codes are taken from [isocountry].
+#' currency. Country names and codes are taken from [isocountry]. Entries without a country are not
+#' included, e.g. `"XDR"`, the special drawing right of the International Monetary Fund, `"XAU"`
+#' for gold, and `"XXX"` for transactions without a currency.
 #'
 #' @source Published free of charge by SIX, the ISO 4217 maintenance agency, at
 #'   <https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html>.
