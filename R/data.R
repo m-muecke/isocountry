@@ -63,10 +63,12 @@
 
 #' Historic ISO currency codes
 #'
-#' ISO 4217 currency codes that have been withdrawn (list three), e.g. the national currencies
-#' replaced by the euro. Country names and codes are taken from [isocountry] where the country
-#' still exists. Former countries, e.g. Czechoslovakia, and the European Monetary Co-operation
-#' Fund keep their own name and have `NA` codes.
+#' ISO 4217 currencies that have been withdrawn for a country (list three), e.g. the national
+#' currencies replaced by the euro. A few of the codes are still in [isocurrency], either for
+#' another country, e.g. `"IDR"`, withdrawn for Timor-Leste, or under a new currency name, e.g.
+#' `"TRY"`, formerly the New Turkish Lira. Country names and codes are taken from [isocountry]
+#' where the country still exists. Former countries, e.g. Czechoslovakia, and the European
+#' Monetary Co-operation Fund keep their own name and have `NA` codes.
 #'
 #' @source Published free of charge by SIX, the ISO 4217 maintenance agency, at
 #'   <https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html>.

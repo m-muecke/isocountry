@@ -27,10 +27,12 @@ ISO permits free use of the ISO 4217 currency codes.
 isocurrency_historic
 }
 \description{
-ISO 4217 currency codes that have been withdrawn (list three), e.g. the national currencies
-replaced by the euro. Country names and codes are taken from \link{isocountry} where the country
-still exists. Former countries, e.g. Czechoslovakia, and the European Monetary Co-operation
-Fund keep their own name and have \code{NA} codes.
+ISO 4217 currencies that have been withdrawn for a country (list three), e.g. the national
+currencies replaced by the euro. A few of the codes are still in \link{isocurrency}, either for
+another country, e.g. \code{"IDR"}, withdrawn for Timor-Leste, or under a new currency name, e.g.
+\code{"TRY"}, formerly the New Turkish Lira. Country names and codes are taken from \link{isocountry}
+where the country still exists. Former countries, e.g. Czechoslovakia, and the European
+Monetary Co-operation Fund keep their own name and have \code{NA} codes.
 }
 \examples{
 head(isocurrency_historic)

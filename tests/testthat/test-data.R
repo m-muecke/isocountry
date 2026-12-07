@@ -69,6 +69,13 @@ test_that("isocurrency_historic has no SIX pseudo-country entries", {
   expect_all_false(startsWith(isocurrency_historic$country_name, "ZZ"))
 })
 
+test_that("isocurrency_historic has no entries that are still current", {
+  cols <- c("currency_name", "currency_code", "country_code")
+  historic <- do.call(paste, isocurrency_historic[cols])
+  current <- do.call(paste, isocurrency[cols])
+  expect_disjoint(historic, current)
+})
+
 test_that("isomic codes are well-formed and match isocountry", {
   expect_match(isomic$mic, "^[A-Z0-9]{4}$")
   expect_identical(anyDuplicated(isomic$mic), 0L)

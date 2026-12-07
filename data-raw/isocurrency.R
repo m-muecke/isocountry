@@ -128,7 +128,9 @@ isocurrency_historic <- read_six("list-three.xml", "//HstrcCcyNtry") |>
     country_code,
     country_number
   )] |>
-  unique()
+  unique() |>
+  # an entry withdrawn only because the country was renamed, e.g. Swaziland, is still current
+  _[!isocurrency, on = .(currency_name, currency_code, country_code)]
 
 stopifnot(
   "`withdrawal_date` must be a date or a range of dates" = all(grepl(

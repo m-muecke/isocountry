@@ -25,8 +25,8 @@ as plain data frames, with no dependencies.
 - `isocurrency`: [ISO
   4217](https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html)
   currency codes with minor units and the countries using each currency.
-- `isocurrency_historic`: withdrawn ISO 4217 currency codes, e.g. the
-  national currencies replaced by the euro.
+- `isocurrency_historic`: ISO 4217 currencies that have been withdrawn
+  for a country, e.g. the national currencies replaced by the euro.
 - `isomic`: [ISO
   10383](https://www.iso20022.org/market-identifier-codes) market
   identifier codes (MICs) for exchanges and other trading venues.
