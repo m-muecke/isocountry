@@ -32,6 +32,7 @@ country_overrides <- c(
   "netherlands" = "NL",
   "saint martin" = "MF",
   "saint-barthélemy" = "BL",
+  "southern rhodesia" = "ZW",
   "swaziland" = "SZ",
   "turkey" = "TR",
   "united states" = "US",
@@ -56,7 +57,6 @@ former_countries <- c(
   "German Democratic Republic",
   "Netherlands Antilles",
   "Serbia and Montenegro",
-  "Southern Rhodesia",
   "Union of Soviet Socialist Republics",
   "Yemen, Democratic",
   "Yugoslavia"

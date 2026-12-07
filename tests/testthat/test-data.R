@@ -69,6 +69,12 @@ test_that("isocurrency_historic has no SIX pseudo-country entries", {
   expect_all_false(startsWith(isocurrency_historic$country_name, "ZZ"))
 })
 
+test_that("isocurrency_historic lists renamed countries under their current code", {
+  codes <- c(BUK = "MM", RHD = "ZW", ZRZ = "CD")
+  idx <- match(names(codes), isocurrency_historic$currency_code)
+  expect_identical(isocurrency_historic$country_code[idx], unname(codes))
+})
+
 test_that("isocurrency_historic has no entries that are still current", {
   cols <- c("currency_name", "currency_code", "country_code")
   historic <- do.call(paste, isocurrency_historic[cols])
