@@ -54,7 +54,10 @@ test_that("isocurrency_historic codes are well-formed and match isocountry", {
   expect_match(isocurrency_historic$currency_number, "^[0-9]{3}$")
   expect_in(na.omit(isocurrency_historic$country_code), isocountry$alpha_2)
   expect_contains(isocurrency_historic$currency_code, c("DEM", "FRF", "ITL"))
-  expect_all_true(!is.na(isocurrency_historic$withdrawal_date))
+  expect_match(
+    isocurrency_historic$withdrawal_date,
+    "^[0-9]{4}(-[0-9]{2})?( to [0-9]{4}(-[0-9]{2})?)?$"
+  )
 
   matched <- isocurrency_historic[!is.na(isocurrency_historic$country_code), ]
   idx <- match(matched$country_code, isocountry$alpha_2)

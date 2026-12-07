@@ -11,8 +11,8 @@ withdrawal date:
 \item{currency_name}{ISO currency name}
 \item{currency_code}{ISO 4217 alphabetic code, e.g. \code{"DEM"}}
 \item{currency_number}{ISO 4217 numeric code, e.g. \code{"276"}}
-\item{withdrawal_date}{withdrawal date as published, usually \code{"YYYY-MM"} but sometimes a range
-such as \code{"1989 to 1990"}}
+\item{withdrawal_date}{withdrawal date as \code{"YYYY-MM"}, or a range such as \code{"1989 to 1990"} or
+\code{"1990-07 to 1990-09"}}
 \item{country_name}{country name}
 \item{country_code}{ISO 3166-1 alpha-2 code, e.g. \code{"AF"}}
 \item{country_number}{ISO 3166-1 numeric code, e.g. \code{"004"}}

@@ -76,8 +76,8 @@
 #'   \item{currency_name}{ISO currency name}
 #'   \item{currency_code}{ISO 4217 alphabetic code, e.g. `"DEM"`}
 #'   \item{currency_number}{ISO 4217 numeric code, e.g. `"276"`}
-#'   \item{withdrawal_date}{withdrawal date as published, usually `"YYYY-MM"` but sometimes a range
-#'     such as `"1989 to 1990"`}
+#'   \item{withdrawal_date}{withdrawal date as `"YYYY-MM"`, or a range such as `"1989 to 1990"` or
+#'     `"1990-07 to 1990-09"`}
 #'   \item{country_name}{country name}
 #'   \item{country_code}{ISO 3166-1 alpha-2 code, e.g. `"AF"`}
 #'   \item{country_number}{ISO 3166-1 numeric code, e.g. `"004"`}

@@ -122,12 +122,20 @@ isocurrency_historic <- read_six("list-three.xml", "//HstrcCcyNtry") |>
     currency_name = CcyNm,
     currency_code = Ccy,
     currency_number = CcyNbr,
-    withdrawal_date = WthdrwlDt,
+    # SIX writes one year range as "1989-1990" instead of "1989 to 1990"
+    withdrawal_date = sub("^([0-9]{4})-([0-9]{4})$", "\\1 to \\2", WthdrwlDt),
     country_name,
     country_code,
     country_number
   )] |>
   unique()
+
+stopifnot(
+  "`withdrawal_date` must be a date or a range of dates" = all(grepl(
+    "^[0-9]{4}(-[0-9]{2})?( to [0-9]{4}(-[0-9]{2})?)?$",
+    isocurrency_historic$withdrawal_date
+  ))
+)
 
 setDF(isocurrency)
 setDF(isocurrency_historic)
