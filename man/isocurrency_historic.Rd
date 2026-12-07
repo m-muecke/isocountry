@@ -29,7 +29,8 @@ isocurrency_historic
 \description{
 ISO 4217 currency codes that have been withdrawn (list three), e.g. the national currencies
 replaced by the euro. Country names and codes are taken from \link{isocountry} where the country
-still exists, otherwise the former name is kept and the codes are \code{NA}.
+still exists. Former countries, e.g. Czechoslovakia, and the European Monetary Co-operation
+Fund keep their own name and have \code{NA} codes.
 }
 \examples{
 head(isocurrency_historic)
