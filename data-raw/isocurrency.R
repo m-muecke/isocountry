@@ -33,7 +33,6 @@ country_overrides <- c(
   "saint martin" = "MF",
   "saint-barthélemy" = "BL",
   "swaziland" = "SZ",
-  "türki̇ye" = "TR",
   "turkey" = "TR",
   "united states" = "US",
   "venezuela" = "VE",
