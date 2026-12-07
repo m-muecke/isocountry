@@ -56,18 +56,19 @@ still exists, otherwise the former name is kept and the codes are <code>NA</code
 
     <div class="section level2">
     <h2 id="format">Format<a class="anchor" aria-label="anchor" href="#format"></a></h2>
-    <p>A data frame with 166 rows and 7 variables:</p><dl><dt>currency_name</dt>
+    <p>A data frame with 7 variables and one row per withdrawn currency, country, and
+withdrawal date:</p><dl><dt>currency_name</dt>
 <dd><p>ISO currency name</p></dd>
 
 <dt>currency_code</dt>
-<dd><p>ISO 4217 alphabetic code, e.g. <code>"AFN"</code></p></dd>
+<dd><p>ISO 4217 alphabetic code, e.g. <code>"DEM"</code></p></dd>
 
 <dt>currency_number</dt>
-<dd><p>ISO 4217 numeric code, e.g. <code>"971"</code></p></dd>
+<dd><p>ISO 4217 numeric code, e.g. <code>"276"</code></p></dd>
 
 <dt>withdrawal_date</dt>
-<dd><p>withdrawal date as published, usually <code>"YYYY-MM"</code> but sometimes a range
-such as <code>"1989 to 1990"</code></p></dd>
+<dd><p>withdrawal date as <code>"YYYY-MM"</code>, or a range such as <code>"1989 to 1990"</code> or
+<code>"1990-07 to 1990-09"</code></p></dd>
 
 <dt>country_name</dt>
 <dd><p>country name</p></dd>

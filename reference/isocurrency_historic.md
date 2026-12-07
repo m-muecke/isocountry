@@ -15,7 +15,8 @@ isocurrency_historic
 
 ## Format
 
-A data frame with 166 rows and 7 variables:
+A data frame with 7 variables and one row per withdrawn currency,
+country, and withdrawal date:
 
 - currency_name:
 
@@ -23,16 +24,16 @@ A data frame with 166 rows and 7 variables:
 
 - currency_code:
 
-  ISO 4217 alphabetic code, e.g. `"AFN"`
+  ISO 4217 alphabetic code, e.g. `"DEM"`
 
 - currency_number:
 
-  ISO 4217 numeric code, e.g. `"971"`
+  ISO 4217 numeric code, e.g. `"276"`
 
 - withdrawal_date:
 
-  withdrawal date as published, usually `"YYYY-MM"` but sometimes a
-  range such as `"1989 to 1990"`
+  withdrawal date as `"YYYY-MM"`, or a range such as `"1989 to 1990"` or
+  `"1990-07 to 1990-09"`
 
 - country_name:
 

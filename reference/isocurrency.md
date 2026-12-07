@@ -13,7 +13,7 @@ isocurrency
 
 ## Format
 
-A data frame with 262 rows and 7 variables:
+A data frame with 7 variables and one row per currency and country:
 
 - currency_name:
 
