@@ -35,6 +35,9 @@ for gold, and \code{"XXX"} for transactions without a currency.
 Some countries have funds codes next to their currency, e.g. \code{"CHE"} and \code{"CHW"} for
 Switzerland or \code{"USN"} for the United States of America. Drop the rows where \code{is_fund} is \code{TRUE}
 to keep only the currencies.
+
+Antarctica, the State of Palestine, and South Georgia and the South Sandwich Islands have no
+rows because ISO 4217 lists no currency for them.
 }
 \examples{
 head(isocurrency)

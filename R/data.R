@@ -4,6 +4,9 @@
 #' OECD membership status, EU membership status, Economic and Monetary Union
 #' (EMU) membership status, and European Economic Area (EEA) membership status.
 #'
+#' The UN M49 standard doesn't assign Antarctica to a region and doesn't list Taiwan, so the region
+#' columns are `NA` for both, and `m49_code` is also `NA` for Taiwan.
+#'
 #' @source
 #' * <https://en.wikipedia.org/wiki/ISO_3166-1>
 #' * <https://unstats.un.org/unsd/methodology/m49/overview>
@@ -48,6 +51,9 @@
 #' Some countries have funds codes next to their currency, e.g. `"CHE"` and `"CHW"` for
 #' Switzerland or `"USN"` for the United States of America. Drop the rows where `is_fund` is `TRUE`
 #' to keep only the currencies.
+#'
+#' Antarctica, the State of Palestine, and South Georgia and the South Sandwich Islands have no
+#' rows because ISO 4217 lists no currency for them.
 #'
 #' @source Published free of charge by SIX, the ISO 4217 maintenance agency, at
 #'   <https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html>.

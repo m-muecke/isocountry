@@ -47,6 +47,10 @@ ISO 3166-1 country codes with full country names, UN regional classifications,
 OECD membership status, EU membership status, Economic and Monetary Union
 (EMU) membership status, and European Economic Area (EEA) membership status.
 }
+\details{
+The UN M49 standard doesn't assign Antarctica to a region and doesn't list Taiwan, so the region
+columns are \code{NA} for both, and \code{m49_code} is also \code{NA} for Taiwan.
+}
 \examples{
 head(isocountry)
 }
