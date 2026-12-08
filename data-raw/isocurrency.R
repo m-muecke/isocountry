@@ -84,7 +84,7 @@ country_lookup <- data.table(
   ),
   to = c(countries$country_code, unname(country_overrides), rep(NA, length(uncoded))),
   # SIX publishes the names in upper case, so keep our spelling for the ones without a country
-  fallback_name = c(rep(NA, nrow(countries) + length(country_overrides)), uncoded)
+  name = c(rep(NA, nrow(countries) + length(country_overrides)), uncoded)
 )
 
 stopifnot("Country lookup names must be unique" = !anyDuplicated(country_lookup$from))
@@ -99,10 +99,10 @@ add_country <- function(data) {
   data[
     country_lookup,
     on = .(name_key = from),
-    let(country_code = i.to, fallback_name = i.fallback_name)
+    let(country_code = i.to, name = i.name)
   ]
   data <- mergelist(list(data, countries), on = "country_code", how = "left", mult = "error")
-  data[, country_name := fcoalesce(country_name, fallback_name)]
+  data[, country_name := fcoalesce(country_name, name)]
   data
 }
 
