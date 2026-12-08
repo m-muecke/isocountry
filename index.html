@@ -132,7 +132,8 @@
 <span>  <span class="va">isocountry</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"alpha_2"</span>, <span class="st">"name"</span>, <span class="st">"region_name"</span><span class="op">)</span><span class="op">]</span>,</span>
 <span>  <span class="va">isocurrency</span><span class="op">[</span><span class="op">!</span><span class="va">isocurrency</span><span class="op">$</span><span class="va">is_fund</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"country_code"</span>, <span class="st">"currency_code"</span>, <span class="st">"currency_name"</span><span class="op">)</span><span class="op">]</span>,</span>
 <span>  by.x <span class="op">=</span> <span class="st">"alpha_2"</span>,</span>
-<span>  by.y <span class="op">=</span> <span class="st">"country_code"</span></span>
+<span>  by.y <span class="op">=</span> <span class="st">"country_code"</span>,</span>
+<span>  all.x <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">countries</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   alpha_2                 name region_name currency_code         currency_name</span></span>
