@@ -57,7 +57,6 @@ oecd_countries <- read_html("https://en.wikipedia.org/wiki/OECD") |>
   _[[4L]] |>
   html_table(convert = FALSE) |>
   _$Country
-# map the Wikipedia names to ISO 3166 names, keep the names that already match
 oecd_countries <- fcoalesce(unname(oecd_names[oecd_countries]), oecd_countries)
 
 eu <- read_html("https://en.wikipedia.org/wiki/Member_state_of_the_European_Union") |>

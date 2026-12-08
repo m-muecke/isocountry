@@ -46,7 +46,6 @@ country_overrides <- c(
   "zaire" = "CD"
 )
 
-# entries that aren't countries
 non_countries <- c(
   "Arab Monetary Fund",
   "European Monetary Co-operation Fund (EMCF)",
