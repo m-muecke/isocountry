@@ -1,6 +1,6 @@
 # Changelog
 
-## isocountry (development version)
+## isocountry 0.9.0
 
 - All datasets are now plain data frames instead of tibbles, and the
   package no longer depends on tibble. Use

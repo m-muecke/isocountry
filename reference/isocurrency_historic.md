@@ -10,7 +10,8 @@ Country names and codes are taken from
 [isocountry](https://m-muecke.github.io/isocountry/reference/isocountry.md)
 where the country still exists. Former countries, e.g. Czechoslovakia,
 and the European Monetary Co-operation Fund keep their own name and have
-`NA` codes.
+`NA` codes. Codes that SIX lists without a country or institution, e.g.
+`"XFO"` for the gold franc, are not included.
 
 ## Usage
 
