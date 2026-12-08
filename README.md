@@ -115,7 +115,8 @@ countries <- merge(
   isocountry[c("alpha_2", "name", "region_name")],
   isocurrency[!isocurrency$is_fund, c("country_code", "currency_code", "currency_name")],
   by.x = "alpha_2",
-  by.y = "country_code"
+  by.y = "country_code",
+  all.x = TRUE
 )
 head(countries)
 #>   alpha_2                 name region_name currency_code         currency_name
