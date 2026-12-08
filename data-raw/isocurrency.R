@@ -5,8 +5,8 @@ source("data-raw/utils.R")
 
 base_url <- "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists"
 
-read_six <- function(file, entry) {
-  entries <- read_xml(file.path(base_url, file)) |> xml_find_all(entry)
+read_six <- function(file, xpath) {
+  entries <- read_xml(file.path(base_url, file)) |> xml_find_all(xpath)
   fields <- c("CtryNm", "CcyNm", "Ccy", "CcyNbr", "CcyMnrUnts", "WthdrwlDt")
   data <- setDT(lapply(setNames(nm = fields), function(field) {
     squish(xml_text(xml_find_first(entries, field)))
@@ -65,9 +65,9 @@ former_countries <- c(
   "Yemen, Democratic",
   "Yugoslavia"
 )
-no_country <- c(non_countries, former_countries)
+uncoded <- c(non_countries, former_countries)
 
-isocountry <- fread(
+countries <- fread(
   "data-raw/isocountry.csv",
   select = c("alpha_2", "name", "country_number"),
   col.names = c("country_code", "country_name", "country_number"),
@@ -78,13 +78,13 @@ isocountry <- fread(
 
 country_lookup <- data.table(
   from = c(
-    normalize_name(isocountry$country_name),
+    normalize_name(countries$country_name),
     names(country_overrides),
-    normalize_name(no_country)
+    normalize_name(uncoded)
   ),
-  to = c(isocountry$country_code, unname(country_overrides), rep(NA, length(no_country))),
+  to = c(countries$country_code, unname(country_overrides), rep(NA, length(uncoded))),
   # SIX publishes the names in upper case, so keep our spelling for the ones without a country
-  label = c(rep(NA, nrow(isocountry) + length(country_overrides)), no_country)
+  fallback_name = c(rep(NA, nrow(countries) + length(country_overrides)), uncoded)
 )
 
 stopifnot("Country lookup names must be unique" = !anyDuplicated(country_lookup$from))
@@ -96,9 +96,13 @@ add_country <- function(data) {
     stop("Unmatched country names: ", toString(unmatched), call. = FALSE)
   }
 
-  data[country_lookup, on = .(name_key = from), let(country_code = i.to, label = i.label)]
-  data <- mergelist(list(data, isocountry), on = "country_code", how = "left", mult = "error")
-  data[, country_name := fcoalesce(country_name, label)]
+  data[
+    country_lookup,
+    on = .(name_key = from),
+    let(country_code = i.to, fallback_name = i.fallback_name)
+  ]
+  data <- mergelist(list(data, countries), on = "country_code", how = "left", mult = "error")
+  data[, country_name := fcoalesce(country_name, fallback_name)]
   data
 }
 
