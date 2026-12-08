@@ -41,7 +41,7 @@ A data frame with 17 variables and one row per country:
 
 - region_code:
 
-  UN region code
+  UN M49 region code, e.g. `"142"` for Asia
 
 - region_name:
 
@@ -49,7 +49,7 @@ A data frame with 17 variables and one row per country:
 
 - subregion_code:
 
-  UN subregion code
+  UN M49 subregion code, e.g. `"034"` for Southern Asia
 
 - subregion_name:
 
@@ -57,7 +57,7 @@ A data frame with 17 variables and one row per country:
 
 - intermediate_region_code:
 
-  UN intermediate region code
+  UN M49 intermediate region code, e.g. `"005"` for South America
 
 - intermediate_region_name:
 
@@ -65,7 +65,7 @@ A data frame with 17 variables and one row per country:
 
 - m49_code:
 
-  UN M49 code
+  UN M49 country code, e.g. `"004"`
 
 - oecd_member:
 
@@ -118,19 +118,19 @@ head(isocountry)
 #> 5 American Samoa      AS     ASM            016 ISO 3166-2:AS          FALSE
 #> 6        Andorra      AD     AND            020 ISO 3166-2:AD           TRUE
 #>   region_code region_name subregion_code  subregion_name
-#> 1         142        Asia             34   Southern Asia
+#> 1         142        Asia            034   Southern Asia
 #> 2         150      Europe            154 Northern Europe
-#> 3         150      Europe             39 Southern Europe
-#> 4           2      Africa             15 Northern Africa
-#> 5           9     Oceania             61       Polynesia
-#> 6         150      Europe             39 Southern Europe
+#> 3         150      Europe            039 Southern Europe
+#> 4         002      Africa            015 Northern Africa
+#> 5         009     Oceania            061       Polynesia
+#> 6         150      Europe            039 Southern Europe
 #>   intermediate_region_code intermediate_region_name m49_code oecd_member
-#> 1                       NA                     <NA>        4       FALSE
-#> 2                       NA                     <NA>      248       FALSE
-#> 3                       NA                     <NA>        8       FALSE
-#> 4                       NA                     <NA>       12       FALSE
-#> 5                       NA                     <NA>       16       FALSE
-#> 6                       NA                     <NA>       20       FALSE
+#> 1                     <NA>                     <NA>      004       FALSE
+#> 2                     <NA>                     <NA>      248       FALSE
+#> 3                     <NA>                     <NA>      008       FALSE
+#> 4                     <NA>                     <NA>      012       FALSE
+#> 5                     <NA>                     <NA>      016       FALSE
+#> 6                     <NA>                     <NA>      020       FALSE
 #>   eu_member emu_member eea_member
 #> 1     FALSE      FALSE      FALSE
 #> 2     FALSE      FALSE      FALSE

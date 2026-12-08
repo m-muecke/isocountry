@@ -14,6 +14,10 @@
   gets `NULL` without a warning, so update it to use `country_number`.
   The alpha-2 code is still `alpha_2` in `isocountry` and `country_code`
   in the other datasets.
+- `isocountry`’s `region_code`, `subregion_code`,
+  `intermediate_region_code`, and `m49_code` columns are now three-digit
+  strings as defined by the UN M49 standard, e.g. `"004"` instead of
+  `4`, so `m49_code` matches `country_number`.
 
 ### New features
 

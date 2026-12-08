@@ -45,6 +45,8 @@
 <ul><li>All datasets are now plain data frames instead of tibbles, and the package no longer depends on tibble. Use <code><a href="https://tibble.tidyverse.org/reference/as_tibble.html" class="external-link">tibble::as_tibble()</a></code> if you prefer tibbles.</li>
 <li>
 <code>isocountry</code>’s <code>country_code</code> column (the ISO 3166-1 numeric code) is renamed to <code>country_number</code> to match <code>isocurrency</code> and <code>isocurrency_historical</code>. Code that uses <code>isocountry$country_code</code> now gets <code>NULL</code> without a warning, so update it to use <code>country_number</code>. The alpha-2 code is still <code>alpha_2</code> in <code>isocountry</code> and <code>country_code</code> in the other datasets.</li>
+<li>
+<code>isocountry</code>’s <code>region_code</code>, <code>subregion_code</code>, <code>intermediate_region_code</code>, and <code>m49_code</code> columns are now three-digit strings as defined by the UN M49 standard, e.g. <code>"004"</code> instead of <code>4</code>, so <code>m49_code</code> matches <code>country_number</code>.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="new-features-0-9-0">New features<a class="anchor" aria-label="anchor" href="#new-features-0-9-0"></a></h3>
