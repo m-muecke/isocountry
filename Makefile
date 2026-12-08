@@ -1,5 +1,4 @@
 .PHONY: update isocountry isocurrency isomic
-.DEFAULT_GOAL := update
 
 update: isocountry isocurrency isomic
 
