@@ -43,6 +43,6 @@ rows because ISO 4217 lists no currency for them.
 head(isocurrency)
 }
 \seealso{
-\link{isocurrency_historic} for withdrawn currencies.
+\link{isocurrency_historical} for withdrawn currencies.
 }
 \keyword{datasets}

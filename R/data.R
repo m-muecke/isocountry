@@ -69,12 +69,12 @@
 #'   \item{country_code}{ISO 3166-1 alpha-2 code, e.g. `"AF"`}
 #'   \item{country_number}{ISO 3166-1 numeric code, e.g. `"004"`}
 #' }
-#' @seealso [isocurrency_historic] for withdrawn currencies.
+#' @seealso [isocurrency_historical] for withdrawn currencies.
 #' @examples
 #' head(isocurrency)
 "isocurrency"
 
-#' Historic ISO currency codes
+#' Historical ISO currency codes
 #'
 #' ISO 4217 currencies that have been withdrawn for a country (list three), e.g. the national
 #' currencies replaced by the euro. A few of the codes are still in [isocurrency], either for
@@ -101,8 +101,8 @@
 #' }
 #' @seealso [isocurrency] for current currencies.
 #' @examples
-#' head(isocurrency_historic)
-"isocurrency_historic"
+#' head(isocurrency_historical)
+"isocurrency_historical"
 
 #' ISO market identifier codes
 #'

@@ -26,7 +26,7 @@ normalize_name <- function(x) {
     sub(" \\((the )?([^()]+)\\)$", ", \\2", x = _)
 }
 
-# names that don't match after normalization, including former names in the historic list
+# names that don't match after normalization, including former names in the historical list
 country_overrides <- c(
   "bolivia" = "BO",
   "burma" = "MM",
@@ -56,7 +56,7 @@ non_countries <- c(
   "Sistema Unitario de Compensacion Regional de Pagos \"Sucre\""
 )
 
-# countries in the historic list that no longer exist
+# countries in the historical list that no longer exist
 former_countries <- c(
   "Czechoslovakia",
   "German Democratic Republic",
@@ -123,7 +123,7 @@ isocurrency <- read_six("list-one.xml", "//CcyNtry") |>
 
 stopifnot("Expected at least one fund in `isocurrency`" = any(isocurrency$is_fund))
 
-isocurrency_historic <- read_six("list-three.xml", "//HstrcCcyNtry") |>
+isocurrency_historical <- read_six("list-three.xml", "//HstrcCcyNtry") |>
   _[!startsWith(CtryNm, "ZZ")] |>
   add_country() |>
   _[, .(
@@ -143,13 +143,13 @@ isocurrency_historic <- read_six("list-three.xml", "//HstrcCcyNtry") |>
 stopifnot(
   "`withdrawal_date` must be a date or a range of dates" = all(grepl(
     "^([0-9]{4}-(0[1-9]|1[0-2])( to [0-9]{4}-(0[1-9]|1[0-2]))?|[0-9]{4} to [0-9]{4})$",
-    isocurrency_historic$withdrawal_date
+    isocurrency_historical$withdrawal_date
   ))
 )
 
 setDF(isocurrency)
-setDF(isocurrency_historic)
+setDF(isocurrency_historical)
 
 fwrite(isocurrency, "data-raw/isocurrency.csv", quote = TRUE, na = "")
-fwrite(isocurrency_historic, "data-raw/isocurrency_historic.csv", quote = TRUE, na = "")
-usethis::use_data(isocurrency, isocurrency_historic, overwrite = TRUE)
+fwrite(isocurrency_historical, "data-raw/isocurrency_historical.csv", quote = TRUE, na = "")
+usethis::use_data(isocurrency, isocurrency_historical, overwrite = TRUE)
