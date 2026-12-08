@@ -24,7 +24,6 @@ isocountry[, let(
 
 region <- read_html("https://unstats.un.org/unsd/methodology/m49/overview") |>
   html_element("table") |>
-  # keep the codes as text, so they keep their leading zeros, e.g. "004"
   html_table(header = TRUE, convert = FALSE) |>
   setDT() |>
   setnames(\(x) tolower(gsub(" |-", "_", x))) |>
