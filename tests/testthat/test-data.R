@@ -15,6 +15,15 @@ test_that("isocountry codes are well-formed and unique", {
   expect_all_true(!is.na(isocountry$name))
 })
 
+test_that("isocountry M49 codes are three-digit strings", {
+  cols <- c("region_code", "subregion_code", "intermediate_region_code", "m49_code")
+  for (col in cols) {
+    expect_match(na.omit(isocountry[[col]]), "^[0-9]{3}$")
+  }
+  has_m49 <- !is.na(isocountry$m49_code)
+  expect_identical(isocountry$m49_code[has_m49], isocountry$country_number[has_m49])
+})
+
 test_that("Namibia's alpha-2 code isn't read as a missing value", {
   expect_identical(isocountry$alpha_2[isocountry$alpha_3 == "NAM"], "NA")
   expect_contains(isocurrency$country_code, "NA")

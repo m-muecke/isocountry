@@ -4,6 +4,7 @@
 
 * All datasets are now plain data frames instead of tibbles, and the package no longer depends on tibble. Use `tibble::as_tibble()` if you prefer tibbles.
 * `isocountry`'s `country_code` column (the ISO 3166-1 numeric code) is renamed to `country_number` to match `isocurrency` and `isocurrency_historical`. Code that uses `isocountry$country_code` now gets `NULL` without a warning, so update it to use `country_number`. The alpha-2 code is still `alpha_2` in `isocountry` and `country_code` in the other datasets.
+* `isocountry`'s `region_code`, `subregion_code`, `intermediate_region_code`, and `m49_code` columns are now three-digit strings as defined by the UN M49 standard, e.g. `"004"` instead of `4`, so `m49_code` matches `country_number`.
 
 ## New features
 

@@ -13,13 +13,14 @@ A data frame with 17 variables and one row per country:
 \item{country_number}{ISO 3166-1 numeric code, e.g. \code{"004"}}
 \item{iso_3166_2}{ISO 3166-2 subdivision code}
 \item{is_independent}{is the country independent}
-\item{region_code}{UN region code}
+\item{region_code}{UN M49 region code, e.g. \code{"142"} for Asia}
 \item{region_name}{UN region name}
-\item{subregion_code}{UN subregion code}
+\item{subregion_code}{UN M49 subregion code, e.g. \code{"034"} for Southern Asia}
 \item{subregion_name}{UN subregion name}
-\item{intermediate_region_code}{UN intermediate region code}
+\item{intermediate_region_code}{UN M49 intermediate region code, e.g. \code{"005"} for South
+America}
 \item{intermediate_region_name}{UN intermediate region name}
-\item{m49_code}{UN M49 code}
+\item{m49_code}{UN M49 country code, e.g. \code{"004"}}
 \item{oecd_member}{is the country an OECD member}
 \item{eu_member}{is the country an EU member}
 \item{emu_member}{is the country an EMU member}

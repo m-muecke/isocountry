@@ -1,6 +1,8 @@
 library(data.table, warn.conflicts = FALSE)
 library(rvest)
 
+source("data-raw/utils.R")
+
 isocountry <- read_html("https://en.wikipedia.org/wiki/ISO_3166-1") |>
   html_elements(".wikitable") |>
   _[[3L]] |>
@@ -22,9 +24,11 @@ isocountry[, let(
 
 region <- read_html("https://unstats.un.org/unsd/methodology/m49/overview") |>
   html_element("table") |>
-  html_table(header = TRUE, na.strings = "") |>
+  # keep the codes as text, so they keep their leading zeros, e.g. "004"
+  html_table(header = TRUE, convert = FALSE) |>
   setDT() |>
   setnames(\(x) tolower(gsub(" |-", "_", x))) |>
+  _[, lapply(.SD, squish)] |>
   _[, .(
     alpha_2 = iso_alpha2_code,
     region_code,
