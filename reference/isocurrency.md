@@ -69,7 +69,7 @@ them.
 
 ## See also
 
-[isocurrency_historic](https://m-muecke.github.io/isocountry/reference/isocurrency_historic.md)
+[isocurrency_historical](https://m-muecke.github.io/isocountry/reference/isocurrency_historical.md)
 for withdrawn currencies.
 
 ## Examples

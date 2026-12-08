@@ -10,7 +10,7 @@
   if you prefer tibbles.
 - `isocountry`’s `country_code` column (the ISO 3166-1 numeric code) is
   renamed to `country_number` to match `isocurrency` and
-  `isocurrency_historic`. Code that uses `isocountry$country_code` now
+  `isocurrency_historical`. Code that uses `isocountry$country_code` now
   gets `NULL` without a warning, so update it to use `country_number`.
   The alpha-2 code is still `alpha_2` in `isocountry` and `country_code`
   in the other datasets.
@@ -23,9 +23,9 @@
   funds codes such as `"CHE"` (WIR Euro) and `"USN"` (US Dollar next
   day), and `country_name` now matches the names in `isocountry`
   (e.g. “Bahamas” instead of “Bahamas (the)”).
-- New `isocurrency_historic` dataset with ISO 4217 currencies that have
-  been withdrawn for a country, e.g. the national currencies replaced by
-  the euro.
+- New `isocurrency_historical` dataset with ISO 4217 currencies that
+  have been withdrawn for a country, e.g. the national currencies
+  replaced by the euro.
 - New `isomic` dataset with ISO 10383 market identifier codes (MICs) for
   exchanges and other trading venues.
 

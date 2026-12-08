@@ -44,13 +44,13 @@
 <h3 id="breaking-changes-0-9-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-9-0"></a></h3>
 <ul><li>All datasets are now plain data frames instead of tibbles, and the package no longer depends on tibble. Use <code><a href="https://tibble.tidyverse.org/reference/as_tibble.html" class="external-link">tibble::as_tibble()</a></code> if you prefer tibbles.</li>
 <li>
-<code>isocountry</code>’s <code>country_code</code> column (the ISO 3166-1 numeric code) is renamed to <code>country_number</code> to match <code>isocurrency</code> and <code>isocurrency_historic</code>. Code that uses <code>isocountry$country_code</code> now gets <code>NULL</code> without a warning, so update it to use <code>country_number</code>. The alpha-2 code is still <code>alpha_2</code> in <code>isocountry</code> and <code>country_code</code> in the other datasets.</li>
+<code>isocountry</code>’s <code>country_code</code> column (the ISO 3166-1 numeric code) is renamed to <code>country_number</code> to match <code>isocurrency</code> and <code>isocurrency_historical</code>. Code that uses <code>isocountry$country_code</code> now gets <code>NULL</code> without a warning, so update it to use <code>country_number</code>. The alpha-2 code is still <code>alpha_2</code> in <code>isocountry</code> and <code>country_code</code> in the other datasets.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="new-features-0-9-0">New features<a class="anchor" aria-label="anchor" href="#new-features-0-9-0"></a></h3>
 <ul><li>
 <code>isocurrency</code> is now built from the official ISO 4217 lists published by SIX instead of iban.com. It gains a <code>currency_minor_unit</code> column with the number of decimal places and an <code>is_fund</code> column that flags funds codes such as <code>"CHE"</code> (WIR Euro) and <code>"USN"</code> (US Dollar next day), and <code>country_name</code> now matches the names in <code>isocountry</code> (e.g. “Bahamas” instead of “Bahamas (the)”).</li>
-<li>New <code>isocurrency_historic</code> dataset with ISO 4217 currencies that have been withdrawn for a country, e.g. the national currencies replaced by the euro.</li>
+<li>New <code>isocurrency_historical</code> dataset with ISO 4217 currencies that have been withdrawn for a country, e.g. the national currencies replaced by the euro.</li>
 <li>New <code>isomic</code> dataset with ISO 10383 market identifier codes (MICs) for exchanges and other trading venues.</li>
 </ul></div>
 </div>
