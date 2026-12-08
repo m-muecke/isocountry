@@ -59,7 +59,7 @@ for gold, and <code>"XXX"</code> for transactions without a currency.</p>
 
     <div class="section level2">
     <h2 id="format">Format<a class="anchor" aria-label="anchor" href="#format"></a></h2>
-    <p>A data frame with 7 variables and one row per currency and country:</p><dl><dt>currency_name</dt>
+    <p>A data frame with 8 variables and one row per currency and country:</p><dl><dt>currency_name</dt>
 <dd><p>ISO currency name</p></dd>
 
 <dt>currency_code</dt>
@@ -70,6 +70,9 @@ for gold, and <code>"XXX"</code> for transactions without a currency.</p>
 
 <dt>currency_minor_unit</dt>
 <dd><p>number of digits after the decimal separator</p></dd>
+
+<dt>is_fund</dt>
+<dd><p>is the code a funds code rather than a currency, e.g. <code>"CHE"</code> for the WIR Euro</p></dd>
 
 <dt>country_name</dt>
 <dd><p>ISO country name</p></dd>
@@ -89,6 +92,12 @@ for gold, and <code>"XXX"</code> for transactions without a currency.</p>
 ISO permits free use of the ISO 4217 currency codes.</p>
     </div>
     <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>Some countries have funds codes next to their currency, e.g. <code>"CHE"</code> and <code>"CHW"</code> for
+Switzerland or <code>"USN"</code> for the United States of America. Drop the rows where <code>is_fund</code> is <code>TRUE</code>
+to keep only the currencies.</p>
+    </div>
+    <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><a href="isocurrency_historic.html">isocurrency_historic</a> for withdrawn currencies.</p></div>
     </div>
@@ -96,13 +105,13 @@ ISO permits free use of the ISO 4217 currency codes.</p>
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">isocurrency</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    currency_name currency_code currency_number currency_minor_unit</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1        Afghani           AFN             971                   2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2           Euro           EUR             978                   2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3            Lek           ALL             008                   2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 Algerian Dinar           DZD             012                   2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5      US Dollar           USD             840                   2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6           Euro           EUR             978                   2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    currency_name currency_code currency_number currency_minor_unit is_fund</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1        Afghani           AFN             971                   2   FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2           Euro           EUR             978                   2   FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3            Lek           ALL             008                   2   FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 Algerian Dinar           DZD             012                   2   FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5      US Dollar           USD             840                   2   FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6           Euro           EUR             978                   2   FALSE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     country_name country_code country_number</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1    Afghanistan           AF            004</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2  Åland Islands           AX            248</span>

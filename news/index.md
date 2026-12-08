@@ -19,8 +19,10 @@
 
 - `isocurrency` is now built from the official ISO 4217 lists published
   by SIX instead of iban.com. It gains a `currency_minor_unit` column
-  with the number of decimal places, and `country_name` now matches the
-  names in `isocountry` (e.g. “Bahamas” instead of “Bahamas (the)”).
+  with the number of decimal places and an `is_fund` column that flags
+  funds codes such as `"CHE"` (WIR Euro) and `"USN"` (US Dollar next
+  day), and `country_name` now matches the names in `isocountry`
+  (e.g. “Bahamas” instead of “Bahamas (the)”).
 - New `isocurrency_historic` dataset with ISO 4217 currencies that have
   been withdrawn for a country, e.g. the national currencies replaced by
   the euro.

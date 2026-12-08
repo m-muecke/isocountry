@@ -16,7 +16,7 @@ isocurrency
 
 ## Format
 
-A data frame with 7 variables and one row per currency and country:
+A data frame with 8 variables and one row per currency and country:
 
 - currency_name:
 
@@ -33,6 +33,11 @@ A data frame with 7 variables and one row per currency and country:
 - currency_minor_unit:
 
   number of digits after the decimal separator
+
+- is_fund:
+
+  is the code a funds code rather than a currency, e.g. `"CHE"` for the
+  WIR Euro
 
 - country_name:
 
@@ -52,6 +57,12 @@ Published free of charge by SIX, the ISO 4217 maintenance agency, at
 <https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html>.
 ISO permits free use of the ISO 4217 currency codes.
 
+## Details
+
+Some countries have funds codes next to their currency, e.g. `"CHE"` and
+`"CHW"` for Switzerland or `"USN"` for the United States of America.
+Drop the rows where `is_fund` is `TRUE` to keep only the currencies.
+
 ## See also
 
 [isocurrency_historic](https://m-muecke.github.io/isocountry/reference/isocurrency_historic.md)
@@ -61,13 +72,13 @@ for withdrawn currencies.
 
 ``` r
 head(isocurrency)
-#>    currency_name currency_code currency_number currency_minor_unit
-#> 1        Afghani           AFN             971                   2
-#> 2           Euro           EUR             978                   2
-#> 3            Lek           ALL             008                   2
-#> 4 Algerian Dinar           DZD             012                   2
-#> 5      US Dollar           USD             840                   2
-#> 6           Euro           EUR             978                   2
+#>    currency_name currency_code currency_number currency_minor_unit is_fund
+#> 1        Afghani           AFN             971                   2   FALSE
+#> 2           Euro           EUR             978                   2   FALSE
+#> 3            Lek           ALL             008                   2   FALSE
+#> 4 Algerian Dinar           DZD             012                   2   FALSE
+#> 5      US Dollar           USD             840                   2   FALSE
+#> 6           Euro           EUR             978                   2   FALSE
 #>     country_name country_code country_number
 #> 1    Afghanistan           AF            004
 #> 2  Åland Islands           AX            248
