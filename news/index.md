@@ -2,13 +2,21 @@
 
 ## isocountry 0.9.0
 
+### Breaking changes
+
 - All datasets are now plain data frames instead of tibbles, and the
   package no longer depends on tibble. Use
   [`tibble::as_tibble()`](https://tibble.tidyverse.org/reference/as_tibble.html)
   if you prefer tibbles.
-- `isocountry`’s `country_code` column (the ISO numeric code) is renamed
-  to `country_number` to match `isocurrency` and `isocurrency_historic`.
-  `country_code` now always means the ISO alpha-2 code.
+- `isocountry`’s `country_code` column (the ISO 3166-1 numeric code) is
+  renamed to `country_number` to match `isocurrency` and
+  `isocurrency_historic`. Code that uses `isocountry$country_code` now
+  gets `NULL` without a warning, so update it to use `country_number`.
+  The alpha-2 code is still `alpha_2` in `isocountry` and `country_code`
+  in the other datasets.
+
+### New features
+
 - `isocurrency` is now built from the official ISO 4217 lists published
   by SIX instead of iban.com. It gains a `currency_minor_unit` column
   with the number of decimal places, and `country_name` now matches the
