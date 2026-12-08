@@ -1,4 +1,4 @@
-# isocountry (development version)
+# isocountry 0.9.0
 
 * All datasets are now plain data frames instead of tibbles, and the package no longer depends on tibble. Use `tibble::as_tibble()` if you prefer tibbles.
 * `isocountry`'s `country_code` column (the ISO numeric code) is renamed to `country_number` to match `isocurrency` and `isocurrency_historic`. `country_code` now always means the ISO alpha-2 code.
