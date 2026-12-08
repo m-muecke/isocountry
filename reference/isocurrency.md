@@ -63,6 +63,10 @@ Some countries have funds codes next to their currency, e.g. `"CHE"` and
 `"CHW"` for Switzerland or `"USN"` for the United States of America.
 Drop the rows where `is_fund` is `TRUE` to keep only the currencies.
 
+Antarctica, the State of Palestine, and South Georgia and the South
+Sandwich Islands have no rows because ISO 4217 lists no currency for
+them.
+
 ## See also
 
 [isocurrency_historic](https://m-muecke.github.io/isocountry/reference/isocurrency_historic.md)

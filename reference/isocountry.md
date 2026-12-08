@@ -100,6 +100,12 @@ See
 and <https://en.wikipedia.org/wiki/European_Economic_Area> for the
 definitions.
 
+## Details
+
+The UN M49 standard doesn't assign Antarctica to a region and doesn't
+list Taiwan, so the region columns are `NA` for both, and `m49_code` is
+also `NA` for Taiwan.
+
 ## Examples
 
 ``` r
