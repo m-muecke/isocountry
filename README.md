@@ -107,12 +107,13 @@ subset(isomic, mic %in% c("XNYS", "XLON", "XETR"), c(mic, market_name, country_c
 #> 2673 XNYS NEW YORK STOCK EXCHANGE, INC.           US
 ```
 
-Add the currencies to the countries:
+Add the currencies to the countries, leaving out funds codes such as
+`"CHE"` for the WIR Euro:
 
 ``` r
 countries <- merge(
   isocountry[c("alpha_2", "name", "region_name")],
-  isocurrency[c("country_code", "currency_code", "currency_name")],
+  isocurrency[!isocurrency$is_fund, c("country_code", "currency_code", "currency_name")],
   by.x = "alpha_2",
   by.y = "country_code"
 )

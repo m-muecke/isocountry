@@ -5,12 +5,13 @@
 \alias{isocurrency}
 \title{ISO currency codes}
 \format{
-A data frame with 7 variables and one row per currency and country:
+A data frame with 8 variables and one row per currency and country:
 \describe{
 \item{currency_name}{ISO currency name}
 \item{currency_code}{ISO 4217 alphabetic code, e.g. \code{"AFN"}}
 \item{currency_number}{ISO 4217 numeric code, e.g. \code{"971"}}
 \item{currency_minor_unit}{number of digits after the decimal separator}
+\item{is_fund}{is the code a funds code rather than a currency, e.g. \code{"CHE"} for the WIR Euro}
 \item{country_name}{ISO country name}
 \item{country_code}{ISO 3166-1 alpha-2 code, e.g. \code{"AF"}}
 \item{country_number}{ISO 3166-1 numeric code, e.g. \code{"004"}}
@@ -29,6 +30,11 @@ ISO 4217 currency codes (list one) with the number of minor units and the countr
 currency. Country names and codes are taken from \link{isocountry}. Entries without a country are not
 included, e.g. \code{"XDR"}, the special drawing right of the International Monetary Fund, \code{"XAU"}
 for gold, and \code{"XXX"} for transactions without a currency.
+}
+\details{
+Some countries have funds codes next to their currency, e.g. \code{"CHE"} and \code{"CHW"} for
+Switzerland or \code{"USN"} for the United States of America. Drop the rows where \code{is_fund} is \code{TRUE}
+to keep only the currencies.
 }
 \examples{
 head(isocurrency)

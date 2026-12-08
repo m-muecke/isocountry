@@ -45,15 +45,20 @@
 #' included, e.g. `"XDR"`, the special drawing right of the International Monetary Fund, `"XAU"`
 #' for gold, and `"XXX"` for transactions without a currency.
 #'
+#' Some countries have funds codes next to their currency, e.g. `"CHE"` and `"CHW"` for
+#' Switzerland or `"USN"` for the United States of America. Drop the rows where `is_fund` is `TRUE`
+#' to keep only the currencies.
+#'
 #' @source Published free of charge by SIX, the ISO 4217 maintenance agency, at
 #'   <https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html>.
 #'   ISO permits free use of the ISO 4217 currency codes.
-#' @format A data frame with 7 variables and one row per currency and country:
+#' @format A data frame with 8 variables and one row per currency and country:
 #' \describe{
 #'   \item{currency_name}{ISO currency name}
 #'   \item{currency_code}{ISO 4217 alphabetic code, e.g. `"AFN"`}
 #'   \item{currency_number}{ISO 4217 numeric code, e.g. `"971"`}
 #'   \item{currency_minor_unit}{number of digits after the decimal separator}
+#'   \item{is_fund}{is the code a funds code rather than a currency, e.g. `"CHE"` for the WIR Euro}
 #'   \item{country_name}{ISO country name}
 #'   \item{country_code}{ISO 3166-1 alpha-2 code, e.g. `"AF"`}
 #'   \item{country_number}{ISO 3166-1 numeric code, e.g. `"004"`}

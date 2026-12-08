@@ -8,7 +8,12 @@ base_url <- "https://www.six-group.com/dam/download/financial-information/data-c
 read_six <- function(file, entry) {
   entries <- read_xml(file.path(base_url, file)) |> xml_find_all(entry)
   fields <- c("CtryNm", "CcyNm", "Ccy", "CcyNbr", "CcyMnrUnts", "WthdrwlDt")
-  setDT(lapply(setNames(nm = fields), \(field) squish(xml_text(xml_find_first(entries, field)))))
+  data <- setDT(lapply(setNames(nm = fields), function(field) {
+    squish(xml_text(xml_find_first(entries, field)))
+  }))
+  # SIX marks funds, e.g. "CHE" for the WIR Euro, with an attribute on the currency name
+  data[, IsFund := xml_attr(xml_find_first(entries, "CcyNm"), "IsFund")]
+  data
 }
 
 # SIX uses the ISO 3166 names in upper case, e.g. "KOREA (THE REPUBLIC OF)", while isocountry uses
@@ -108,12 +113,15 @@ isocurrency <- read_six("list-one.xml", "//CcyNtry") |>
       currency_code = Ccy,
       currency_number = CcyNbr,
       currency_minor_unit = as.integer(replace(CcyMnrUnts, CcyMnrUnts == "N.A.", NA)),
+      is_fund = IsFund %in% "true",
       country_name,
       country_code,
       country_number
     )
   ] |>
   unique()
+
+stopifnot("Expected at least one fund in `isocurrency`" = any(isocurrency$is_fund))
 
 isocurrency_historic <- read_six("list-three.xml", "//HstrcCcyNtry") |>
   _[!startsWith(CtryNm, "ZZ")] |>

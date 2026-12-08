@@ -49,6 +49,13 @@ test_that("isocurrency minor units are valid", {
   expect_identical(unique(isocurrency$currency_minor_unit[isocurrency$currency_code == "JPY"]), 0L)
 })
 
+test_that("isocurrency flags funds codes", {
+  expect_type(isocurrency$is_fund, "logical")
+  expect_all_true(!is.na(isocurrency$is_fund))
+  expect_all_true(isocurrency$is_fund[isocurrency$currency_code %in% c("CHE", "CHW", "USN")])
+  expect_all_false(isocurrency$is_fund[isocurrency$currency_code %in% c("CHF", "EUR", "USD")])
+})
+
 test_that("isocurrency_historic codes are well-formed and match isocountry", {
   expect_match(isocurrency_historic$currency_code, "^[A-Z]{3}$")
   expect_match(isocurrency_historic$currency_number, "^[0-9]{3}$")
