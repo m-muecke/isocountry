@@ -70,7 +70,8 @@
 #' another country, e.g. `"IDR"`, withdrawn for Timor-Leste, or under a new currency name, e.g.
 #' `"TRY"`, formerly the New Turkish Lira. Country names and codes are taken from [isocountry]
 #' where the country still exists. Former countries, e.g. Czechoslovakia, and the European
-#' Monetary Co-operation Fund keep their own name and have `NA` codes.
+#' Monetary Co-operation Fund keep their own name and have `NA` codes. Codes that SIX lists
+#' without a country or institution, e.g. `"XFO"` for the gold franc, are not included.
 #'
 #' @source Published free of charge by SIX, the ISO 4217 maintenance agency, at
 #'   <https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html>.

@@ -32,7 +32,8 @@ currencies replaced by the euro. A few of the codes are still in \link{isocurren
 another country, e.g. \code{"IDR"}, withdrawn for Timor-Leste, or under a new currency name, e.g.
 \code{"TRY"}, formerly the New Turkish Lira. Country names and codes are taken from \link{isocountry}
 where the country still exists. Former countries, e.g. Czechoslovakia, and the European
-Monetary Co-operation Fund keep their own name and have \code{NA} codes.
+Monetary Co-operation Fund keep their own name and have \code{NA} codes. Codes that SIX lists
+without a country or institution, e.g. \code{"XFO"} for the gold franc, are not included.
 }
 \examples{
 head(isocurrency_historic)
