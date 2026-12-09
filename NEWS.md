@@ -9,7 +9,7 @@
 
 ## New features
 
-* `isocurrency` is now built from the official ISO 4217 lists published by SIX instead of iban.com. It gains a `currency_minor_unit` column with the number of decimal places and an `is_fund` column that flags funds codes such as `"CHE"` (WIR Euro) and `"USN"` (US Dollar next day).
+* `isocurrency` is now built from the official ISO 4217 lists published by SIX instead of iban.com. It gains a `currency_minor_unit` column with the number of decimal places and an `is_fund` column that flags funds codes such as `"CHE"` (WIR Euro) and `"USN"` (US Dollar next day). Both columns come before the country columns, so code that indexes `isocurrency` by position needs updating.
 * New `isocurrency_historical` dataset with ISO 4217 currencies that have been withdrawn for a country, e.g. the national currencies replaced by the euro.
 * New `isomic` dataset with ISO 10383 market identifier codes (MICs) for exchanges and other trading venues.
 
