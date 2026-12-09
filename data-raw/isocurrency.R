@@ -12,7 +12,7 @@ read_six <- function(file, xpath) {
     squish(xml_text(xml_find_first(entries, field)))
   }))
   # SIX marks funds, e.g. "CHE" for the WIR Euro, with an attribute on the currency name
-  data[, IsFund := xml_attr(xml_find_first(entries, "CcyNm"), "IsFund")]
+  data[, IsFund := xml_attr(xml_find_first(entries, "CcyNm"), "IsFund", default = "false")]
   data
 }
 
@@ -116,7 +116,7 @@ isocurrency <- read_six("list-one.xml", "//CcyNtry") |>
       currency_code = Ccy,
       currency_number = CcyNbr,
       currency_minor_unit = as.integer(replace(CcyMnrUnts, CcyMnrUnts == "N.A.", NA)),
-      is_fund = IsFund %in% "true",
+      is_fund = IsFund == "true",
       country_name,
       country_code,
       country_number
