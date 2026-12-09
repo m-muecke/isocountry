@@ -5,10 +5,11 @@
 * All datasets are now plain data frames instead of tibbles, and the package no longer depends on tibble. Use `tibble::as_tibble()` if you prefer tibbles.
 * `isocountry`'s `country_code` column (the ISO 3166-1 numeric code) is renamed to `country_number` to match `isocurrency` and `isocurrency_historical`. Code that uses `isocountry$country_code` now gets `NULL` without a warning, so update it to use `country_number`. The alpha-2 code is still `alpha_2` in `isocountry` and `country_code` in the other datasets.
 * `isocountry`'s `region_code`, `subregion_code`, `intermediate_region_code`, and `m49_code` columns are now three-digit strings as defined by the UN M49 standard, e.g. `"004"` instead of `4`, so `m49_code` matches `country_number`.
+* `isocurrency`'s `country_name` column now uses the names from `isocountry`, e.g. "Bahamas" instead of "Bahamas (the)" and "Naoero" instead of "Nauru". Code that filters or joins on the old names now silently finds no match, so use `country_code` instead.
 
 ## New features
 
-* `isocurrency` is now built from the official ISO 4217 lists published by SIX instead of iban.com. It gains a `currency_minor_unit` column with the number of decimal places and an `is_fund` column that flags funds codes such as `"CHE"` (WIR Euro) and `"USN"` (US Dollar next day), and `country_name` now matches the names in `isocountry` (e.g. "Bahamas" instead of "Bahamas (the)").
+* `isocurrency` is now built from the official ISO 4217 lists published by SIX instead of iban.com. It gains a `currency_minor_unit` column with the number of decimal places and an `is_fund` column that flags funds codes such as `"CHE"` (WIR Euro) and `"USN"` (US Dollar next day).
 * New `isocurrency_historical` dataset with ISO 4217 currencies that have been withdrawn for a country, e.g. the national currencies replaced by the euro.
 * New `isomic` dataset with ISO 10383 market identifier codes (MICs) for exchanges and other trading venues.
 
