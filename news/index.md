@@ -22,15 +22,19 @@
   `isocountry`, e.g. “Bahamas” instead of “Bahamas (the)” and “Naoero”
   instead of “Nauru”. Code that filters or joins on the old names now
   silently finds no match, so use `country_code` instead.
+- `isocurrency`’s new `currency_minor_unit` and `is_fund` columns come
+  before the country columns, so code that indexes `isocurrency` by
+  position needs updating.
 
 ### New features
 
 - `isocurrency` is now built from the official ISO 4217 lists published
-  by SIX instead of iban.com. It gains a `currency_minor_unit` column
-  with the number of decimal places and an `is_fund` column that flags
-  funds codes such as `"CHE"` (WIR Euro) and `"USN"` (US Dollar next
-  day). Both columns come before the country columns, so code that
-  indexes `isocurrency` by position needs updating.
+  by SIX instead of iban.com. Currency names follow SIX, which changes
+  “Caribbean guilder” to “Caribbean Guilder”.
+- `isocurrency` gains a `currency_minor_unit` column with the number of
+  decimal places of each currency, e.g. `2` for the euro.
+- `isocurrency` gains an `is_fund` column that flags funds codes such as
+  `"CHE"` for “WIR Euro” and `"USN"` for “US Dollar (Next day)”.
 - New `isocurrency_historical` dataset with ISO 4217 currencies that
   have been withdrawn for a country, e.g. the national currencies
   replaced by the euro.

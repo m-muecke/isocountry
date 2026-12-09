@@ -49,11 +49,17 @@
 <code>isocountry</code>’s <code>region_code</code>, <code>subregion_code</code>, <code>intermediate_region_code</code>, and <code>m49_code</code> columns are now three-digit strings as defined by the UN M49 standard, e.g. <code>"004"</code> instead of <code>4</code>, so <code>m49_code</code> matches <code>country_number</code>.</li>
 <li>
 <code>isocurrency</code>’s <code>country_name</code> column now uses the names from <code>isocountry</code>, e.g. “Bahamas” instead of “Bahamas (the)” and “Naoero” instead of “Nauru”. Code that filters or joins on the old names now silently finds no match, so use <code>country_code</code> instead.</li>
+<li>
+<code>isocurrency</code>’s new <code>currency_minor_unit</code> and <code>is_fund</code> columns come before the country columns, so code that indexes <code>isocurrency</code> by position needs updating.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="new-features-0-9-0">New features<a class="anchor" aria-label="anchor" href="#new-features-0-9-0"></a></h3>
 <ul><li>
-<code>isocurrency</code> is now built from the official ISO 4217 lists published by SIX instead of iban.com. It gains a <code>currency_minor_unit</code> column with the number of decimal places and an <code>is_fund</code> column that flags funds codes such as <code>"CHE"</code> (WIR Euro) and <code>"USN"</code> (US Dollar next day). Both columns come before the country columns, so code that indexes <code>isocurrency</code> by position needs updating.</li>
+<code>isocurrency</code> is now built from the official ISO 4217 lists published by SIX instead of iban.com. Currency names follow SIX, which changes “Caribbean guilder” to “Caribbean Guilder”.</li>
+<li>
+<code>isocurrency</code> gains a <code>currency_minor_unit</code> column with the number of decimal places of each currency, e.g. <code>2</code> for the euro.</li>
+<li>
+<code>isocurrency</code> gains an <code>is_fund</code> column that flags funds codes such as <code>"CHE"</code> for “WIR Euro” and <code>"USN"</code> for “US Dollar (Next day)”.</li>
 <li>New <code>isocurrency_historical</code> dataset with ISO 4217 currencies that have been withdrawn for a country, e.g. the national currencies replaced by the euro.</li>
 <li>New <code>isomic</code> dataset with ISO 10383 market identifier codes (MICs) for exchanges and other trading venues.</li>
 </ul></div>
