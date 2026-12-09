@@ -48,7 +48,7 @@
 <li>
 <code>isocountry</code>’s <code>region_code</code>, <code>subregion_code</code>, <code>intermediate_region_code</code>, and <code>m49_code</code> columns are now three-digit strings as defined by the UN M49 standard, e.g. <code>"004"</code> instead of <code>4</code>, so <code>m49_code</code> matches <code>country_number</code>.</li>
 <li>
-<code>isocurrency</code>’s <code>country_name</code> column now uses the names from <code>isocountry</code>, e.g. “Bahamas” instead of “Bahamas (the)” and “Naoero” instead of “Nauru”. Code that joins on country names may silently lose rows, so join on <code>country_code</code> instead.</li>
+<code>isocurrency</code>’s <code>country_name</code> column now uses the names from <code>isocountry</code>, e.g. “Bahamas” instead of “Bahamas (the)” and “Naoero” instead of “Nauru”. Code that filters or joins on the old names now silently finds no match, so use <code>country_code</code> instead.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="new-features-0-9-0">New features<a class="anchor" aria-label="anchor" href="#new-features-0-9-0"></a></h3>

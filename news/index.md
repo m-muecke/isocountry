@@ -20,8 +20,8 @@
   `4`, so `m49_code` matches `country_number`.
 - `isocurrency`’s `country_name` column now uses the names from
   `isocountry`, e.g. “Bahamas” instead of “Bahamas (the)” and “Naoero”
-  instead of “Nauru”. Code that joins on country names may silently lose
-  rows, so join on `country_code` instead.
+  instead of “Nauru”. Code that filters or joins on the old names now
+  silently finds no match, so use `country_code` instead.
 
 ### New features
 
