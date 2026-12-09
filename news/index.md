@@ -18,6 +18,10 @@
   `intermediate_region_code`, and `m49_code` columns are now three-digit
   strings as defined by the UN M49 standard, e.g. `"004"` instead of
   `4`, so `m49_code` matches `country_number`.
+- `isocurrency`’s `country_name` column now uses the names from
+  `isocountry`, e.g. “Bahamas” instead of “Bahamas (the)” and “Naoero”
+  instead of “Nauru”. Code that joins on country names may silently lose
+  rows, so join on `country_code` instead.
 
 ### New features
 
@@ -25,8 +29,7 @@
   by SIX instead of iban.com. It gains a `currency_minor_unit` column
   with the number of decimal places and an `is_fund` column that flags
   funds codes such as `"CHE"` (WIR Euro) and `"USN"` (US Dollar next
-  day), and `country_name` now matches the names in `isocountry`
-  (e.g. “Bahamas” instead of “Bahamas (the)”).
+  day).
 - New `isocurrency_historical` dataset with ISO 4217 currencies that
   have been withdrawn for a country, e.g. the national currencies
   replaced by the euro.
