@@ -8,7 +8,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/m-muecke/isocountry/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/m-muecke/isocountry/blob/v0.9.0/DESCRIPTION)
 
 Mücke M (2026). *isocountry: ISO Country, Currency, and Market
 Identifier Codes*. R package version 0.9.0,

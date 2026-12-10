@@ -2,6 +2,8 @@
 
 ## isocountry 0.9.0
 
+CRAN release: 2026-12-09
+
 ### Breaking changes
 
 - All datasets are now plain data frames instead of tibbles, and the
