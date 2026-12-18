@@ -17,9 +17,9 @@ knitr::opts_chunk$set(
 # isocountry
 
 <!-- badges: start -->
-[![R-CMD-check](https://github.com/m-muecke/isocountry/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/m-muecke/isocountry/actions/workflows/R-CMD-check.yaml)
 [![CRAN status](https://www.r-pkg.org/badges/version/isocountry)](https://CRAN.R-project.org/package=isocountry)
 [![R-universe version](https://m-muecke.r-universe.dev/isocountry/badges/version)](https://m-muecke.r-universe.dev/isocountry)
+[![R-CMD-check](https://github.com/m-muecke/isocountry/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/m-muecke/isocountry/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
 isocountry provides ISO country, currency, and market identifier codes as plain data frames, with no
@@ -108,7 +108,7 @@ head(countries)
 
 ## Related work
 
-- [countrycode](https://github.com/vincentarelbundock/countrycode): R package to convert country
+- [countrycode](https://CRAN.R-project.org/package=countrycode): R package to convert country
   names and codes between coding schemes
 - [ISOcodes](https://CRAN.R-project.org/package=ISOcodes): R package with ISO language, country,
   currency, script, and character codes, and UN M49 area codes
