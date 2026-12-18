@@ -129,7 +129,7 @@ head(countries)
 
 ## Related work
 
-- [countrycode](https://github.com/vincentarelbundock/countrycode): R
+- [countrycode](https://CRAN.R-project.org/package=countrycode): R
   package to convert country names and codes between coding schemes
 - [ISOcodes](https://CRAN.R-project.org/package=ISOcodes): R package
   with ISO language, country, currency, script, and character codes, and
